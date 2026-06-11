@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Nuestra historia</title>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" href="img/icono.png" />
+</head>
+
+<body>
+
+  <main class="container">
+
+    <!-- PANTALLA INICIAL -->
+    <section id="startScreen" class="screen active">
+      <h1>Para mi niña especial</h1>
+
+      <p>
+        Hice esto para ti, porque hay cosas que no quería decir de cualquier forma.
+      </p>
+
+      <button onclick="startBook()">Abrir nuestro libro</button>
+    </section>
+
+
+    <!-- ÁLBUM TIPO LIBRO -->
+    <section id="bookScreen" class="screen">
+      <h2>Nuestra historia</h2>
+
+      <div id="book" class="storybook closed">
+
+        <!-- PORTADA DEL LIBRO -->
+        <div class="book-cover" onclick="openBook()">
+          <h1>Nuestra historia</h1>
+          <p>Toca para abrir</p>
+        </div>
+
+        <!-- PÁGINAS DEL LIBRO -->
+        <div class="book-pages">
+
+          <div class="left-page">
+            <img id="bookImage" src="img/foto1.jpg" alt="Foto especial" />
+          </div>
+
+          <div id="rightPage" class="right-page">
+            <p id="bookText"></p>
+          </div>
+
+        </div>
+      </div>
+
+      <div id="bookControls" class="controls hidden">
+        <button onclick="prevPage()">Anterior</button>
+        <button onclick="nextPage()">Siguiente</button>
+      </div>
+    </section>
+
+
+    <!-- PREGUNTA IMPORTANTE -->
+    <section id="questionScreen" class="screen">
+      <h2>Antes de seguir...</h2>
+
+      <p class="question-text">
+        Después de todo lo que hemos vivido, de cada risa, cada momento y cada recuerdo,
+        quiero preguntarte algo muy importante.
+      </p>
+
+      <h1>
+        ¿Te gustaría seguir escribiendo esta historia conmigo,
+        pero ahora como algo más que mejores amigos?
+      </h1>
+
+      <div class="answer-buttons">
+        <button class="yes" onclick="sayYes()">Sí</button>
+        <button class="no" onclick="sayNo()">No</button>
+      </div>
+    </section>
+
+
+    <!-- SI DICE NO -->
+    <section id="noScreen" class="screen">
+      <h1>Lo respeto</h1>
+
+      <p>
+        Has tomado la decisión y la respeto. Gracias por haber leído esto.
+      </p>
+    </section>
+
+
+    <!-- SI DICE SÍ -->
+    <section id="yesScreen" class="screen">
+      <h1>Entonces sigamos...</h1>
+
+      <p>
+        Ahora deja que la ruleta elija una idea para nuestro día especial.
+      </p>
+
+      <!-- RULETA -->
+      <div class="wheel-container">
+
+        <!-- MARCADOR DE LA RULETA -->
+        <div class="wheel-pointer"></div>
+
+        <div id="wheel" class="wheel">
+          <span>Cena</span>
+          <span>Cine</span>
+          <span>Picnic</span>
+          <span>Café</span>
+          <span>Helado</span>
+          <span>Paseo</span>
+        </div>
+
+      </div>
+
+      <button onclick="spinWheel()">Girar ruleta</button>
+
+      <h2 id="result"></h2>
+
+      <!-- SELECCIÓN DE FECHA Y HORA -->
+      <div id="dateSection" class="date-section hidden">
+        <h2>Escoge la fecha y hora que más te guste</h2>
+
+        <label for="dateInput">Fecha:</label>
+        <input type="date" id="dateInput" />
+
+        <label for="timeInput">Hora:</label>
+        <input type="time" id="timeInput" />
+
+        <button onclick="sendDate()">Confirmar</button>
+      </div>
+    </section>
+
+
+    <!-- CONFIRMACIÓN FINAL -->
+    <section id="finalScreen" class="screen">
+      <h1>Gracias</h1>
+
+      <p>
+        Ya quedó guardada tu elección. Ahora me toca preparar algo especial.
+      </p>
+    </section>
+
+  </main>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
